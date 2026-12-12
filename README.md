@@ -20,5 +20,8 @@ NOTA: He tenido que eliminar un dominio que tuve que crear para otra práctica p
 Se conecta la instancia a SSH.
 ![ssh](images/ssh.png)
 
-Desde SSH, se instalan Docker y Docker Compose.
+Desde SSH, se instalan Docker y Docker Compose. Primero se usa sudo apt-get update, que sirve para actualizar la lista local de paquetes disponibles desde los repositorios de Ubuntu, haciendo que el sistema sepa cuál es la última versión disponible de cada programa.
 ![inst1](images/inst1.png)
+
+Luego sudo apt-get install -y docker.io docker-compose-v2, que instala Docker (docker.io) y Docker Compose (docker-compose-v2).
+![inst2](images/inst2.png)
