@@ -3,7 +3,10 @@
 Se crea el archivo .gitignore, indicando dentro de este que ignore el archivo .env (en otras palabras, .env no se verá en este repositorio).
 ![gitignore](images/gitignore.png)
 
-Se crea una nueva instancia, esta vez de tipo t2.small (porque t3.micro y t2.small solo tienen un 1 GB de RAM, RAM que sería más que insuficiente para levantar 4 contenedores simultáneos, para ser exactos MySQL 9.1, PrestaShop 8, phpMyAdmin y https-portal; t2.small garantiza una mayor fluidez) y de 20 GB (Ubuntu Server viene por defecto con solo 8 GB; entre el sistema operativo, el motor de Docker y las imágenes descargadas de MySQL, PrestaShop, phpMyAdmin y https-portal, sumando sus volúmenes de datos, haría que esos 8 GB se superaran, llenando el disco). 
+Se crea una nueva instancia, esta vez de tipo t2.small (porque t3.micro y t2.small solo tienen un 1 GB de RAM, RAM que sería más que insuficiente para levantar 4 
+contenedores simultáneos, para ser exactos MySQL 9.1, PrestaShop 8, phpMyAdmin y https-portal; t2.small garantiza una mayor fluidez) y de 20 GB (Ubuntu Server 
+viene por defecto con solo 8 GB; entre el sistema operativo, el motor de Docker y las imágenes descargadas de MySQL, PrestaShop, phpMyAdmin y https-portal, sumando 
+sus volúmenes de datos, haría que esos 8 GB se superaran, llenando el disco). 
 ![CreacionInstancia1](images/nuevaInstancia1.png)
 ![CreacionInstancia2](images/nuevaInstancia2.png)
 ![CreacionInstancia3](images/nuevaInstancia3.png)
@@ -20,8 +23,16 @@ NOTA: He tenido que eliminar un dominio que tuve que crear para otra práctica p
 Se conecta la instancia a SSH.
 ![ssh](images/ssh.png)
 
-Desde SSH, se instalan Docker y Docker Compose. Primero se usa sudo apt-get update, que sirve para actualizar la lista local de paquetes disponibles desde los repositorios de Ubuntu, haciendo que el sistema sepa cuál es la última versión disponible de cada programa.
+Desde SSH, se instalan Docker y Docker Compose. Primero se usa sudo apt-get update, que sirve para actualizar la lista local de paquetes disponibles desde los 
+repositorios de Ubuntu, haciendo que el sistema sepa cuál es la última versión disponible de cada programa.
 ![inst1](images/inst1.png)
 
 Luego sudo apt-get install -y docker.io docker-compose-v2, que instala Docker (docker.io) y Docker Compose (docker-compose-v2).
 ![inst2](images/inst2.png)
+
+También sudo usermod -aG docker $USER && newgrp docker. sudo usermod -aG docker $USER añade el usuario actual (ubuntu) al grupo del sistema llamado docker. Por 
+defecto, Docker solo permite ser controlado por el usuario root (lo que obliga a escribir sudo delante de cada comando); al meternos en ese grupo, otorga permisos 
+directos. Por otra parte, newgrp docker recarga los grupos de tu sesión actual en la terminal al instante para que el cambio surta efecto sin tener que cerrar la 
+conexión SSH y volver a entrar.
+Como puede verse en la captura, también se ha usado el comando docker --version && docker compose version para comprobar que todo ha salido bien.
+![inst3](images/inst3.png)
