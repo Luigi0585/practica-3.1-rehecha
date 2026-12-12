@@ -39,3 +39,6 @@ Como puede verse en la captura, también se ha usado el comando docker --version
 
 Ahora, se clona el repositorio dentro de SSH.
 ![clon](images/clon.png)
+
+De nuevo, se ha tenido que modificar el archivo conf para poder editar el repositorio desde SSH.
+![correccion](images/correccion.png)
