@@ -42,3 +42,6 @@ Ahora, se clona el repositorio dentro de SSH.
 
 De nuevo, se ha tenido que modificar el archivo conf para poder editar el repositorio desde SSH.
 ![correccion](images/correccion.png)
+
+Y otra vez he tenido que usar git config --global user.name y git config --global user.email.
+No merece la pena hacer captura de esto, porque he usado exactamente el mismo nombre de usuario y el mismo correo que en la práctica 1.2 rehecha.
