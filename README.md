@@ -8,3 +8,17 @@ Se crea una nueva instancia, esta vez de tipo t2.small (porque t3.micro y t2.sma
 ![CreacionInstancia2](images/nuevaInstancia2.png)
 ![CreacionInstancia3](images/nuevaInstancia3.png)
 
+De paso, se le asigna una IP elástica a la instancia:
+![DireccionElastica](images/DireccionElastica.png)
+
+Después, se crea un nuevo dominio en No-Ip, dentro de la sección de DDNS y Acceso Remoto (específicamente, en DNS Records).
+![nuevoDominio](images/nuevoDominio.png)
+
+NOTA: He tenido que eliminar un dominio que tuve que crear para otra práctica posterior a esta. Por si acaso, le he hecho una captura de pantalla: 
+![dominioAnterior](images/dominioAnterior.png)
+
+Se conecta la instancia a SSH.
+![ssh](images/ssh.png)
+
+Desde SSH, se instalan Docker y Docker Compose.
+![inst1](images/inst1.png)
