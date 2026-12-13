@@ -85,3 +85,17 @@ Se rellena la información sobre la tienda (la contraseña es #Popi0313):
 
 Le damos a "Siguiente":
 ![prestaShop4](images/prestaShop4.png)
+
+Se configura la conexión a la base de datos con los datos del .env (NOTA: se usa mysql como dirección del servidor de la base de datos porque en docker-compose.yml el servicio de base de datos se llama mysql: y está conectado a la misma red backend-network que prestashop):
+![prestaShop5](images/prestaShop5.png)
+
+Esperamos a que termine la instalación...:
+![prestaShop6](images/prestaShop6.png)
+
+...pero ocurre un error; ese 504 Gateway Time-out (nginx) ocurre porque Nginx (dentro del contenedor https-portal) tiene un tiempo máximo de espera por defecto de 60 segundos, y el paso "Creando tienda predeterminada e idiomas" de PrestaShop 8 tarda un poco más de 1 minuto en una instancia t2.small. Nginx corta la conexión pensando que PrestaShop se ha colgado, aunque PrestaShop seguía trabajando por detrás:
+![prestaShop7](images/prestaShop7.png)
+
+Se "destruye" el contenedor y se le levanta (otra vez, esta vez con docker compose down -v y docker compose up -d, porque ha ocurrido un error 500 al intentar arreglar el problema anteriormente descrito de una forma que no pienso detallar aquí porque destrozó el programa):
+![prestaShop8](images/prestaShop8.png)
+
+He tenido que rehacer TODOS los pasos anteriores. No he podido solucionar el error, y no sé cómo.
