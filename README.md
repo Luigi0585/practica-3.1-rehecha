@@ -45,3 +45,34 @@ De nuevo, se ha tenido que modificar el archivo conf para poder editar el reposi
 
 Y otra vez he tenido que usar git config --global user.name y git config --global user.email.
 No merece la pena hacer captura de esto, porque he usado exactamente el mismo nombre de usuario y el mismo correo que en la práctica 1.2 rehecha.
+
+Se ha creado el archivo .env. Por motivos de seguridad, la captura adjunta es del .env.example.
+![env](images/env.png)
+
+Se crea el archivo docker-compose.yml.
+![dockerCompose1](images/dockerCompose1.png)
+
+Se levantan los contenedores a modo de prueba con docker compose up -d.
+![dockerCompose2](images/dockerCompose2.png)
+
+Se revisan los logs de https-portal (con el comando docker compose logs -f https-portal) para ver cómo solicita el certificado de prueba a Let's Encrypt:
+![dockerCompose3](images/dockerCompose3.png)
+
+Dentro del docker-compose, en el apartado environment se cambia el STAGE, de: 
+ environment:
+      DOMAINS: "${DOMAIN} -> http://prestashop:80"
+      STAGE: 'staging'
+a :
+  environment:
+      DOMAINS: "${DOMAIN} -> http://prestashop:80"
+      STAGE: 'production'
+![dockerCompose4](images/dockerCompose4.png)
+
+Se recrea https-portal para comprobar el cambio, con docker compose up -d (no sin antes "destruir" los contenedores de prueba con docker compose down):
+![dockerCompose5](images/dockerCompose5.png)
+
+De nuevo, se comprueban los logs de https-portal con docker compose logs -f https-portal:
+![dockerCompose6](images/dockerCompose6.png)
+
+Entrando en el enlace de mi dominio de No-Ip, se empieza con la instalación de PrestaShop, seleccionando el idioma:
+![prestaShop1](images/prestaShop1.png)
