@@ -76,3 +76,12 @@ De nuevo, se comprueban los logs de https-portal con docker compose logs -f http
 
 Entrando en el enlace de mi dominio de No-Ip, se empieza con la instalación de PrestaShop, seleccionando el idioma:
 ![prestaShop1](images/prestaShop1.png)
+
+Se aceptan los términos y condiciones indicados:
+![prestaShop2](images/prestaShop2.png)
+
+Se rellena la información sobre la tienda (la contraseña es #Popi0313):
+![prestaShop3](images/prestaShop3.png)
+
+Le damos a "Siguiente":
+![prestaShop4](images/prestaShop4.png)
